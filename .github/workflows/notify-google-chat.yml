@@ -1,0 +1,35 @@
+name: Notify Google Chat
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+  pull_request:
+    types: [review_requested]
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag people in the project Space
+        env:
+          WEBHOOK: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          BODY: ${{ github.event.comment.body || github.event.issue.body }}
+          REVIEWER: ${{ github.event.requested_reviewer.login }}
+          TITLE: ${{ github.event.issue.title || github.event.pull_request.title }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          LINK: ${{ github.event.comment.html_url || github.event.issue.html_url || github.event.pull_request.html_url }}
+        run: |
+          names=$(printf '%s\n@%s\n' "$BODY" "$REVIEWER" | grep -oE '@[A-Za-z0-9-]+' | tr -d '@' | tr 'A-Z' 'a-z' | sort -u || true)
+          tags=""
+          for name in $names; do
+            id=$(jq -r --arg n "$name" '.[$n] // empty' .github/chat-users.json)
+            if [ -n "$id" ]; then tags="$tags<users/$id> "; fi
+          done
+          if [ -z "$tags" ]; then echo "Nobody to tag"; exit 0; fi
+          details=$(printf '%s' "$BODY" | tr -d '<>' | cut -c1-500 | head -n 40)
+          jq -n --arg t "$tags" --arg h "$TITLE" --arg n "$NUMBER" --arg d "$details" --arg l "$LINK" \
+            '{text: ($t + "your input is needed: " + $h + " (number " + $n + ")\n" + $d + "\n" + $l)}' |
+            curl -fsS -X POST -H 'Content-Type: application/json; charset=UTF-8' -d @- "$WEBHOOK"
