@@ -1,13 +1,13 @@
 # Team
 
-Abhishek holds every role for now. Replace the usernames as people join, and give each person access to the repository.
+@abhishekhayaranggitm-max holds every role that has no one else yet. Replace the usernames as people join, and give each person the Write role on the repository.
 
 ## People
 
 | Role | GitHub username | AI-DLC question labels | Answers questions about |
 |---|---|---|---|
 | Engagement Manager | @abhishekhayaranggitm-max | Product owner | Scope, priorities, business rules, budget |
-| Solution Architect | @abhishekhayaranggitm-max | Architect | Integrations, security, performance, technical limits |
+| Solution Architect | @rahuljain-bot | Architect | Integrations, security, performance, technical limits |
 | Business analyst | @abhishekhayaranggitm-max | Business analyst | Process details, user stories |
 | Designer | @abhishekhayaranggitm-max | Designer | Screens, user experience |
 | Developer | @abhishekhayaranggitm-max | Developer | Existing code, reuse, effort |
@@ -34,4 +34,4 @@ Abhishek holds every role for now. Replace the usernames as people join, and giv
 - Reply within 24 hours.
 - Business decisions: Engagement Manager. Technical decisions: Solution Architect.
 - Claude may tag and remind people. It must not answer or approve for them.
-- While one person holds every role, their approval in Claude counts, because GitHub does not let people approve their own pull request.
+- If the stage owner is also the only approver, their approval in Claude counts, because GitHub does not let people approve their own pull request.
