@@ -110,6 +110,16 @@
             "timeout": 1800
           }
         ]
+      },
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/team/session-status.mjs\"",
+            "timeout": 60
+          }
+        ]
       }
     ],
     "SessionEnd": [
